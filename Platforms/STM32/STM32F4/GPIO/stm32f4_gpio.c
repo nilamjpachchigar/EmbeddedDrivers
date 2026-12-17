@@ -1,5 +1,4 @@
-
-
+#include <stddef.h>
 #include "stm32f4_gpio.h"
 
 /* Convert generic GPIO port to STM32 hardware port */
