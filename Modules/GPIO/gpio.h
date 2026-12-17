@@ -4,7 +4,6 @@
 
 #include <stdint.h>
 
-/* GPIO driver status */
 typedef enum
 {
     GPIO_STATUS_OK = 0,
@@ -12,29 +11,43 @@ typedef enum
     GPIO_STATUS_INVALID_PARAM
 } GPIO_Status;
 
-/* GPIO pin state */
 typedef enum
 {
     GPIO_LOW = 0,
     GPIO_HIGH
 } GPIO_State;
 
-/* GPIO pin direction */
 typedef enum
 {
     GPIO_INPUT = 0,
     GPIO_OUTPUT
 } GPIO_Mode;
 
-/* GPIO pin configuration */
+typedef enum
+{
+    GPIO_PORT_A = 0,
+    GPIO_PORT_B,
+    GPIO_PORT_C,
+    GPIO_PORT_D,
+    GPIO_PORT_E,
+    GPIO_PORT_F,
+    GPIO_PORT_G,
+    GPIO_PORT_H
+} GPIO_Port;
+
+typedef struct
+{
+    GPIO_Port port;
+    uint16_t pin;
+} GPIO_Pin;
+
 typedef struct
 {
     GPIO_Mode mode;
 } GPIO_Config;
 
-/* GPIO driver APIs */
-GPIO_Status GPIO_Init(uint8_t pin, GPIO_Config *config);
-GPIO_Status GPIO_Write(uint8_t pin, GPIO_State state);
-GPIO_Status GPIO_Read(uint8_t pin, GPIO_State *state);
+GPIO_Status GPIO_Init(GPIO_Pin pin, GPIO_Config *config);
+GPIO_Status GPIO_Write(GPIO_Pin pin, GPIO_State state);
+GPIO_Status GPIO_Read(GPIO_Pin pin, GPIO_State *state);
 
-#endif /* GPIO_H */
+#endif
