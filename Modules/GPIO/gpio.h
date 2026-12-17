@@ -32,4 +32,9 @@ typedef struct
     GPIO_Mode mode;
 } GPIO_Config;
 
+/* GPIO driver APIs */
+GPIO_Status GPIO_Init(uint8_t pin, GPIO_Config *config);
+GPIO_Status GPIO_Write(uint8_t pin, GPIO_State state);
+GPIO_Status GPIO_Read(uint8_t pin, GPIO_State *state);
+
 #endif /* GPIO_H */
